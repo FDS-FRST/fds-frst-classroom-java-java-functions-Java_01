@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Main {
 
@@ -10,7 +11,7 @@ public class Main {
      * @return the input name
      */
     public static String greet(String name) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return name;
     }
 
 
@@ -22,7 +23,7 @@ public class Main {
      * @return the sum of the two integers
      */
     public static int add(int a, int b) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return a + b;
     }
 
     /**
@@ -32,7 +33,7 @@ public class Main {
      * @return
      */
     public static boolean isEven(int number) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return number % 2 == 0;
     }
 
     /**
@@ -42,7 +43,7 @@ public class Main {
      * @return
      */
     public static double areaOfCircle(double radius) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return Math.PI * radius * radius ;
     }
 
     /**
@@ -57,7 +58,17 @@ public class Main {
      * @return
      */
     public static String grade(int score) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+       if (score >= 90) {
+           return "A";
+       } else if (score >= 80) {
+           return "B";
+       }else if (score >= 70) {
+           return "C";
+       }else if (score >= 60) {
+           return "D";
+       }else {
+           return "F";
+       }
     }
 
     /**
@@ -69,7 +80,7 @@ public class Main {
      * @return
      */
     public static int maxOfThree(int a, int b, int c) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+       return Math.max(a,Math.max(b,c));
     }
 
     /**
@@ -79,7 +90,7 @@ public class Main {
      * @return
      */
     public static double toFahrenheit(double celsius) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return celsius * 1.8 + 32;
     }
 
     /**
@@ -90,7 +101,7 @@ public class Main {
      * @return
      */
     public static double applyDiscount(double price, double discount) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        return price - discount;
     }
 
 
@@ -101,8 +112,16 @@ public class Main {
      * @return
      */
     public static List<Integer> filterEvenNumbers(List<Integer> numbers) {
-        throw new UnsupportedOperationException("Not yet implemented!");
-    }
+        List<Integer> evens = new ArrayList<>();
+        for (Integer n : numbers) {
+            if (n % 2 == 0) {
+                evens.add(n);
+            }
+        }
+        return evens;
+ }
+
+
 
     /**
      * Calculates factorial of a number.
@@ -111,7 +130,13 @@ public class Main {
      * @return
      */
     public static int factorial(int n) {
-        throw new UnsupportedOperationException("Not yet implemented!");
+        int result = 1;
+        for (int i = 1; i <= n; i++) {
+            result *= i;
+        }
+        return result;
+
+
     }
 
     /**
@@ -121,8 +146,18 @@ public class Main {
      * @return
      */
     public static int fibonacci(int n) {
-        throw new UnsupportedOperationException("Not yet implemented!");
-    }
+        if (n <= 1) {
+            return n;
+        }
+        int a = 0, b = 1, c = 0;
+        for (int i = 2; i <= n; i++) {
+            c = a + b;
+            a = b;
+            b = c;
+        }
+        return b;
+
+  }
 
 
     // ================= TEST RUNNER =================
